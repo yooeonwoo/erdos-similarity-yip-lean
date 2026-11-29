@@ -24,18 +24,18 @@ public theorem erdos_similarity_in_the_large (A : Set ℝ) (hA : ¬ Bornology.Is
       ∀ lam t : ℝ, lam ≠ 0 → (affineImage lam t A \ S).Infinite :=
   erdos_similarity_in_the_large_proof A hA ε R₀ hε hε' hR
 
-/-- Proposition 3.1. A summable defect envelope forces a positive dilate into the set. -/
+/-- Proposition 3.1. A summable defect envelope forces a positive dilate into a Lebesgue-measurable set. -/
 public theorem rate_restriction (η : ℝ → ℝ) (hη : AntitoneOn η (Ici 1))
     (hpos : ∀ x ≥ 1, 0 < η x) (hlim : Tendsto η atTop (𝓝 0))
     (a : ℕ → ℝ) (ha : StrictMono a) (ha₀ : 1 ≤ a 0)
-    (hsum : Summable (fun n => η (a n))) (S : Set ℝ) (hS : MeasurableSet S)
+    (hsum : Summable (fun n => η (a n))) (S : Set ℝ) (hS : NullMeasurableSet S volume)
     (hgap : ∀ x ≥ 1, volume (Icc x (x + 1) \ S) ≤ ENNReal.ofReal (η x)) :
     ∃ lam : ℝ, 0 < lam ∧ ∀ n, lam * a n ∈ S :=
   rate_restriction_proof η hη hpos hlim a ha ha₀ hsum S hS hgap
 
-/-- Section 3. A finite-measure complement permits a positive dilate of any reciprocally summable sequence. -/
+/-- Section 3. A Lebesgue-measurable set with finite-measure complement permits a positive dilate of any reciprocally summable sequence. -/
 public theorem finite_complement_dilate (a : ℕ → ℝ) (ha : ∀ n, 1 ≤ a n)
-    (hsum : Summable (fun n => (a n)⁻¹)) (S : Set ℝ) (hS : MeasurableSet S)
+    (hsum : Summable (fun n => (a n)⁻¹)) (S : Set ℝ) (hS : NullMeasurableSet S volume)
     (hfinite : volume Sᶜ < ⊤) :
     ∃ lam : ℝ, 0 < lam ∧ ∀ n, lam * a n ∈ S :=
   finite_complement_dilate_proof a ha hsum S hS hfinite

@@ -10,8 +10,8 @@ The declarations below belong to the `ErdosSimilarityYip` namespace. All measure
 | --- | --- |
 | Lemma 2.1 · `local_avoidance` | Suppose $A \subseteq  (0,\infty )$ is unbounded, $0<\delta <1$, $0<c\le C$, and $T,R>0$. There are a finite $F\subseteq A$ and a bounded open $U\subseteq (R,\infty )$ with `IsLargeSet δ Uᶜ`. Every $\lambda F+t$ meets $U$ when $c\le \lambda \le C$ and `abs t ≤ T`. |
 | Theorem 1.1 · `erdos_similarity_in_the_large` | Given unbounded $A\subseteq \mathbb R$, $0<\varepsilon <1$, and $R_0>0$, the closed symmetric large set $S$ above can also contain the whole interval $[-R_0,R_0]$. For every $\lambda \ne 0$ and every real $t$, the set $(\lambda A+t)\setminus S$ is infinite. |
-| Proposition 3.1 · `rate_restriction` | Suppose $\eta$ is positive and nonincreasing on $[1,\infty)$ and tends to zero at $+\infty$. Let $a_0\ge 1$, let the sequence $a$ be strictly increasing, and suppose `∑ η(aₙ) < ∞`. If a measurable $S$ omits at most $\eta (x)$ of each $[x,x+1]$ for $x\ge 1$, there is a single $\lambda >0$ with $\lambda a_n\in S$ for every $n$. |
-| Section 3 · `finite_complement_dilate` | If $a_n\ge 1$ for all $n$, `∑ 1/aₙ < ∞`, and the measurable set $S$ has finite-measure complement, then $S$ contains all $\lambda a_n$ for some $\lambda >0$. Repeated values of $a_n$ are allowed. |
+| Proposition 3.1 · `rate_restriction` | Suppose $\eta$ is positive and nonincreasing on $[1,\infty)$ and tends to zero at $+\infty$. Let $a_0\ge 1$, let the sequence $a$ be strictly increasing, and suppose `∑ η(aₙ) < ∞`. If a Lebesgue-measurable set $S$ (`NullMeasurableSet S volume`) omits at most $\eta (x)$ of each $[x,x+1]$ for $x\ge 1$, there is a single $\lambda >0$ with $\lambda a_n\in S$ for every $n$. |
+| Section 3 · `finite_complement_dilate` | If $a_n\ge 1$ for all $n$, `∑ 1/aₙ < ∞`, and the Lebesgue-measurable set $S$ (`NullMeasurableSet S volume`) has finite-measure complement, then $S$ contains all $\lambda a_n$ for some $\lambda >0$. Repeated values of $a_n$ are allowed. |
 
 ## Definitions
 
@@ -34,7 +34,7 @@ Changing whether an endpoint is included in a unit interval preserves its inters
 
 ## Verification
 
-The project pins Lean and Mathlib to `v4.35.0-rc2`. The specification is standalone and imports only Mathlib modules. It includes proofs so that it can be checked without placeholders or additional axioms. The solution imports the modular development and restates the four public theorems. Both entry points contain the same four definition bodies, directly in the challenge and through the definitions module in the solution. [Challenge.lean](Challenge.lean) · [Solution.lean](Solution.lean) · [Defs.lean](ErdosSimilarityYip/Defs.lean) · [comparator.json](comparator.json)
+The project pins Lean and Mathlib to `v4.35.0-rc2`. `Challenge.lean` is a standalone specification that imports only Mathlib modules and states the four public theorems with `sorry` placeholders. `Solution.lean` imports the modular development and supplies the completed proofs without placeholders or extra axioms; Comparator verifies that `Solution.lean` proves the exact statements in `Challenge.lean`. Both entry points contain the same four definition bodies, directly in the challenge and through the definitions module in the solution. [Challenge.lean](Challenge.lean) · [Solution.lean](Solution.lean) · [Defs.lean](ErdosSimilarityYip/Defs.lean) · [comparator.json](comparator.json)
 
 ```sh
 lake build

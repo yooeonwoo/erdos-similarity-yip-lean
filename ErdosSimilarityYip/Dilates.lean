@@ -50,7 +50,7 @@ private theorem small_dilate_on {S : Set ℝ} {η : ℝ → ℝ} (hη : Antitone
 public theorem rate_restriction_proof (η : ℝ → ℝ) (hη : AntitoneOn η (Ici 1))
     (hpos : ∀ x ≥ 1, 0 < η x) (hlim : Tendsto η atTop (𝓝 0))
     (a : ℕ → ℝ) (ha : StrictMono a) (ha₀ : 1 ≤ a 0)
-    (hsum : Summable (fun n => η (a n))) (S : Set ℝ) (_hS : MeasurableSet S)
+    (hsum : Summable (fun n => η (a n))) (S : Set ℝ) (_hS : NullMeasurableSet S volume)
     (hgap : ∀ x ≥ 1, volume (Icc x (x + 1) \ S) ≤ ENNReal.ofReal (η x)) :
     ∃ lam : ℝ, 0 < lam ∧ ∀ n, lam * a n ∈ S := by
   have han (n : ℕ) : 1 ≤ a n := ha₀.trans (ha.monotone (Nat.zero_le n))
@@ -83,7 +83,7 @@ public theorem rate_restriction_proof (η : ℝ → ℝ) (hη : AntitoneOn η (I
   exact ⟨lam,hB'.trans_le hlam.1,fun n => by simpa using hout n⟩
 
 public theorem finite_complement_dilate_proof (a : ℕ → ℝ) (ha : ∀ n, 1 ≤ a n)
-    (hsum : Summable (fun n => (a n)⁻¹)) (S : Set ℝ) (_hS : MeasurableSet S)
+    (hsum : Summable (fun n => (a n)⁻¹)) (S : Set ℝ) (_hS : NullMeasurableSet S volume)
     (hfinite : volume Sᶜ < ⊤) :
     ∃ lam : ℝ, 0 < lam ∧ ∀ n, lam * a n ∈ S := by
   have hp (n : ℕ) : 0 < a n := lt_of_lt_of_le zero_lt_one (ha n)

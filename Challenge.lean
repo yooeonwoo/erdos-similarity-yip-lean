@@ -78,20 +78,20 @@ public theorem erdos_similarity_in_the_large (A : Set ℝ) (hA : ¬ Bornology.Is
       ∀ lam t : ℝ, lam ≠ 0 → (affineImage lam t A \ S).Infinite := by
   sorry
 
-/-- **Proposition 3.1.** A summable defect envelope `η(a_n)` forces `S` to contain a positive dilate
-of `{a_n}`. -/
+/-- **Proposition 3.1.** A summable defect envelope `η(a_n)` forces a Lebesgue-measurable set `S`
+to contain a positive dilate of `{a_n}`. -/
 public theorem rate_restriction (η : ℝ → ℝ) (hη : AntitoneOn η (Ici 1))
     (hpos : ∀ x ≥ 1, 0 < η x) (hlim : Tendsto η atTop (𝓝 0))
     (a : ℕ → ℝ) (ha : StrictMono a) (ha₀ : 1 ≤ a 0)
-    (hsum : Summable (fun n => η (a n))) (S : Set ℝ) (hS : MeasurableSet S)
+    (hsum : Summable (fun n => η (a n))) (S : Set ℝ) (hS : NullMeasurableSet S volume)
     (hgap : ∀ x ≥ 1, volume (Icc x (x + 1) \ S) ≤ ENNReal.ofReal (η x)) :
     ∃ lam : ℝ, 0 < lam ∧ ∀ n, lam * a n ∈ S := by
   sorry
 
-/-- **Section 3.** A measurable set with finite-measure complement contains a positive dilate of
-every sequence `a_n ≥ 1` with `∑ a_n⁻¹ < ∞`. -/
+/-- **Section 3.** A Lebesgue-measurable set with finite-measure complement contains a positive
+dilate of every sequence `a_n ≥ 1` with `∑ a_n⁻¹ < ∞`. -/
 public theorem finite_complement_dilate (a : ℕ → ℝ) (ha : ∀ n, 1 ≤ a n)
-    (hsum : Summable (fun n => (a n)⁻¹)) (S : Set ℝ) (hS : MeasurableSet S)
+    (hsum : Summable (fun n => (a n)⁻¹)) (S : Set ℝ) (hS : NullMeasurableSet S volume)
     (hfinite : volume Sᶜ < ⊤) :
     ∃ lam : ℝ, 0 < lam ∧ ∀ n, lam * a n ∈ S := by
   sorry
