@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ErdosSimilarityYip.local_avoidance",
+    "ErdosSimilarityYip.erdos_similarity_in_the_large",
+    "ErdosSimilarityYip.rate_restriction",
+    "ErdosSimilarityYip.finite_complement_dilate"
+  ],
+  "definition_names": [
+    "ErdosSimilarityYip.IsLargeSet",
+    "ErdosSimilarityYip.affineImage",
+    "ErdosSimilarityYip.IsSymmetricSet",
+    "ErdosSimilarityYip.HasUnitLimitDensity"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

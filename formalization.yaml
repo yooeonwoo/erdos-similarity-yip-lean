@@ -1,0 +1,116 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The Erdős similarity problem in the large"
+  role: "substantive-development"
+  description: >-
+    A Lean 4 formalization of Chi Hoi Yip's construction of a closed, symmetric
+    set that is large in every unit interval and omits infinitely many points of
+    every nontrivial affine image of a prescribed unbounded real set. It also
+    proves the local avoidance lemma and both dilate theorems in Section 3.
+  authors: ["Eonwoo Yoo (yooeonwoo)"]
+  responsible_maintainers: ["Eonwoo Yoo (yooeonwoo)"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CA", "math.NT"]
+  msc2020: ["28A75", "11K06", "11K38"]
+
+sources:
+  - title: "A resolution of the Erdős similarity problem in the large"
+    authors: ["Chi Hoi Yip"]
+    id: "arxiv:2611.14056"
+    type: "paper"
+    location: "https://arxiv.org/abs/2611.14056v2"
+    relationship: "formalizes"
+    note: "Version 2 of 17 November 2026, Theorem 1.1, Lemma 2.1, Proposition 3.1 and the finite-complement result in Section 3."
+    license: "arXiv.org perpetual, non-exclusive license 1.0"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: "All four listed results for real sets and real affine maps with nonzero dilation."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "ErdosSimilarityYip.local_avoidance"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "ErdosSimilarityYip.erdos_similarity_in_the_large"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "ErdosSimilarityYip.rate_restriction"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "ErdosSimilarityYip.finite_complement_dilate"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gpt-6.2-astra"]
+      framework: "OpenAI Codex in Orca"
+      tool_setup: "Local Lean 4.35.0-rc2, Mathlib v4.35.0-rc2, Lake, leanchecker and the Lake comparator."
+      prompting_notes: "The task supplied the paper, four target statements, the probabilistic construction and the prescribed verification commands."
+
+fidelity:
+  divergences: >-
+    The product probability space is a finite power of the unit additive circle,
+    with its normalized Lebesgue measure. A finite cover by metric balls replaces
+    the equally spaced translation mesh. Counting complete periods gives the
+    bound 8h for a stripe, sufficient with h = δ/16. Section 3 uses countable
+    subadditivity of measure. For the finite-complement theorem, the entire
+    exceptional set of dilations has finite measure, whereas the positive ray
+    has infinite measure. The hypotheses and conclusions of all four statements
+    are those of the source.
+
+review:
+  status: "self-assessed"
+  notes: "Checked mechanically with local tools. No independent human mathematical review is recorded."
+
+alignment:
+  namespace: "ErdosSimilarityYip"
+  definitions:
+    - source: "Uniform lower bound in every unit interval"
+      lean: "ErdosSimilarityYip.IsLargeSet"
+      module: "Challenge"
+    - source: "Affine image of a real set"
+      lean: "ErdosSimilarityYip.affineImage"
+      module: "Challenge"
+    - source: "Symmetry under negation"
+      lean: "ErdosSimilarityYip.IsSymmetricSet"
+      module: "Challenge"
+    - source: "Unit-interval density tending to one at both ends"
+      lean: "ErdosSimilarityYip.HasUnitLimitDensity"
+      module: "Challenge"
+  statements:
+    - source: "Section 2, Lemma 2.1"
+      lean: "ErdosSimilarityYip.local_avoidance"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 1.1"
+      lean: "ErdosSimilarityYip.erdos_similarity_in_the_large"
+      module: "Solution"
+      status: "proved"
+    - source: "Section 3, Proposition 3.1"
+      lean: "ErdosSimilarityYip.rate_restriction"
+      module: "Solution"
+      status: "proved"
+    - source: "Section 3, finite-complement conclusion after Proposition 3.1"
+      lean: "ErdosSimilarityYip.finite_complement_dilate"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: "The mathematical construction is due to Chi Hoi Yip. The proofs use Mathlib's measure theory and topology."
